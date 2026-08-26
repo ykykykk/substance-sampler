@@ -1,0 +1,3 @@
+interface:
+  display_name: "Manage Substance Sampler"
+  short_description: "Control Substance Sampler through MCP, not mouse automation"

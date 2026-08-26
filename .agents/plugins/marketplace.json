@@ -1,0 +1,20 @@
+{
+  "name": "sampler-agent-local",
+  "interface": {
+    "displayName": "Sampler Agent Local"
+  },
+  "plugins": [
+    {
+      "name": "sampler-agent",
+      "source": {
+        "source": "local",
+        "path": "./plugins/sampler-agent"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
