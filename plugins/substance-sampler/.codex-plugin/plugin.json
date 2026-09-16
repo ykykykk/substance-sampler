@@ -1,15 +1,15 @@
 {
-  "name": "sampler-agent",
-  "version": "0.1.0+codex.20260826160302",
+  "name": "substance-sampler",
+  "version": "0.1.0+codex.20260903090630",
   "description": "MCP-first workflows for inspecting and safely controlling Adobe Substance 3D Sampler.",
   "author": {
     "name": "Local 3D workflow team"
   },
   "skills": "./skills/",
   "interface": {
-    "displayName": "Sampler Agent",
+    "displayName": "Substance Sampler",
     "shortDescription": "Control Substance Sampler through MCP, not mouse automation.",
-    "longDescription": "Inspect and modify the active Adobe Substance 3D Sampler project through revision-safe MCP operations, with explicit planning and post-change verification.",
+    "longDescription": "Inspect and modify the active Adobe Substance 3D Sampler project through revision-safe MCP operations, then leave parameter and visual acceptance to the user unless checking is explicitly requested.",
     "developerName": "Local 3D workflow team",
     "category": "Developer Tools",
     "capabilities": [
@@ -19,7 +19,7 @@
     ],
     "defaultPrompt": [
       "Inspect the active Substance Sampler asset and its layers.",
-      "Change these Sampler layer parameters through MCP and verify them.",
+      "Change these Sampler layer parameters through MCP, then stop so I can verify them.",
       "Randomize the active Sampler asset seeds through MCP."
     ]
   }

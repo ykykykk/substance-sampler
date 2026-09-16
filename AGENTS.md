@@ -1,12 +1,36 @@
-# Sampler Agent
+# Substance Sampler plugin repository maintenance
 
-## Runtime behavior
+This file governs work on this source repository. It is not a runtime instruction
+entrypoint for projects that install the plugin.
 
-- Control the connected Adobe Substance 3D Sampler instance through the Substance Sampler MCP tools, never by mouse clicks, screen coordinates, or GUI automation.
-- If the MCP connection or required operation is unavailable, diagnose or report the gap; do not silently fall back to mouse control.
-- Inspect current Sampler state before changes, preserve unrelated asset data, and verify mutations by reading the resulting MCP state.
+## Source and installed state
 
-## Source behavior
+- `plugins/substance-sampler/` is the installable plugin. Put reusable operating rules in its
+  Skills and route detailed references/scripts from the relevant `SKILL.md`.
+- `.agents/plugins/marketplace.json` registers this source. Installed Codex caches
+  and user-level registrations are derived state; never edit caches as source.
+- Keep consumer projects, real documents/scenes, credentials, generated outputs,
+  machine-specific facts, and runtime dependencies out of reusable knowledge.
+- Preserve this repository's Git history and existing uncommitted work. Do not
+  create a Git repository for the containing `CodexPlugins` directory.
 
-- This repository is the authoritative editable Agent source. Installed plugin caches are derived state and must not be edited directly.
-- Keep Sampler procedures in focused Skills. The MCP implementation remains in its separate engineering repository.
+## Maintenance workflow
+
+- Inspect only the manifest, Skill, implementation, and callers affected by the change.
+- Preserve existing behavior and native tool/package layouts. Keep one editable source.
+- Ensure runtime rules are reachable from installed Skills; adding them only to this
+  file or attaching this repository as a secondary folder does not activate them elsewhere.
+- Keep installation paths plugin-relative. Treat external MCP servers/applications as
+  explicit dependencies; do not silently bundle another server or duplicate a registration.
+- On Windows use PowerShell 7+ and UTF-8; route destructive changes through the current
+  user's `.codex/hooks/fs_change.ps1`, following the user's current filesystem policy.
+- For requested implementation, perform only the smallest manifest/Skill syntax check
+  needed to avoid a broken installation, update the cachebuster, and reinstall.
+  Tests, full builds, source/cache comparisons, live application checks, screenshots,
+  and fresh-session acceptance run only when explicitly requested or required by a
+  concrete destructive/data-loss/security risk. Do not claim checks that were not run.
+- Do not commit, push, publish, or widen permissions unless the user requests it.
+
+## Repository-specific constraints
+
+- Preserve revision-safe MCP plan/apply contracts and expected-value checks. The separate Substance Sampler MCP engineering repository remains an external dependency.

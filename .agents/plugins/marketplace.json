@@ -1,14 +1,14 @@
 {
   "name": "sampler-agent-local",
   "interface": {
-    "displayName": "Sampler Agent Local"
+    "displayName": "Substance Sampler Local"
   },
   "plugins": [
     {
-      "name": "sampler-agent",
+      "name": "substance-sampler",
       "source": {
         "source": "local",
-        "path": "./plugins/sampler-agent"
+        "path": "./plugins/substance-sampler"
       },
       "policy": {
         "installation": "AVAILABLE",
